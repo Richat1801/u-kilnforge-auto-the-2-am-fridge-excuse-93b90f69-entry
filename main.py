@@ -58,6 +58,13 @@ Revisions of the winner (candidate 8 -> 10):
          64 characters, 13 words, inside the 100-char gate.
 
 Deterministic, standard library only, no network.
+
+Tester verification (25 Dec 2026): ran main.py twice; both runs wrote
+byte-identical output, the 64-character / 13-word winner above, inside
+the 1-100 character and at-most-15-words gates. The line was kept
+unchanged: the muted-alerts betrayal plus the mustard sign-off still
+beats every other candidate on criteria 1-4, and trimming it further
+would lose the empty-shelf consequence.
 """
 
 from pathlib import Path
@@ -91,6 +98,8 @@ def pick_winner():
         assert 1 <= len(line) <= 100, line
         assert "\n" not in line and line.strip(), line
         assert len(line.split()) <= 15, line
+        # One clean spoken line: no double spaces or stray padding.
+        assert line == " ".join(line.split()), line
         valid.append((weighted_score(scores), -len(line), line))
     # Highest weighted score; shorter line breaks ties (gate Size column).
     return max(valid)[2]
